@@ -150,7 +150,8 @@ CREATE TABLE dns_records
 dns_record_sid CHAR(36) NOT NULL UNIQUE ,
 account_sid CHAR(36) NOT NULL,
 record_type VARCHAR(6) NOT NULL,
-record_id INTEGER NOT NULL,
+record_id VARCHAR(32) NOT NULL,
+zone_id CHAR(32) DEFAULT NULL,
 PRIMARY KEY (dns_record_sid)
 );
 

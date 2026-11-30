@@ -206,17 +206,17 @@ test('webapp tests', async(t) => {
     });
     t.ok(result.statusCode === 200 && result.body.available === true, 'indicates when subdomain is available');
 
-    /* these hit the DNS provider (dnsmadeeasy) so only do as needed */
-    if (process.env.DME_API_KEY) {
+    /* Only run the live Cloudflare checks against an explicitly configured test zone. */
+    if (process.env.CLOUDFLARE_API_TOKEN && process.env.CLOUDFLARE_TEST_ZONE) {
       /* add a subdomain to the account */
-      result = await request.post(`Accounts/${account_sid}/SipRealms/test.yakeeda.com`, {
+      result = await request.post(`Accounts/${account_sid}/SipRealms/test.${process.env.CLOUDFLARE_TEST_ZONE}`, {
         resolveWithFullResponse: true,
         auth: authUser,
       });
       t.ok(result.statusCode === 204, 'added subdomain');
 
       /* change the subdomain */
-      result = await request.post(`Accounts/${account_sid}/SipRealms/myco.yakeeda.com`, {
+      result = await request.post(`Accounts/${account_sid}/SipRealms/myco.${process.env.CLOUDFLARE_TEST_ZONE}`, {
         resolveWithFullResponse: true,
         auth: authUser,
       });
@@ -229,7 +229,7 @@ test('webapp tests', async(t) => {
         json: true,
       });
       //console.log(result.body);
-      t.ok(result.statusCode === 200 && result.body.sip_realm === 'myco.yakeeda.com' && result.body.is_active, 
+      t.ok(result.statusCode === 200 && result.body.sip_realm === `myco.${process.env.CLOUDFLARE_TEST_ZONE}` && result.body.is_active,
         'sip_realm successfully added to account');
 
       /* check if a subdomain is available */

@@ -3489,7 +3489,7 @@ paths:
       description: |
         Updates the sip_realm for an account and optionally creates DNS records (A records and SRV records)
         for the realm. The sip_realm must follow the format `subdomain.domain.tld` where the domain portion
-        must be managed in your DNS provider (DNSMadeEasy).
+        must be managed in Cloudflare for automatic DNS provisioning.
 
         Use `skip_dns=true` if you manage DNS outside of jambonz or want to create records manually.
       operationId: createSipRealm
